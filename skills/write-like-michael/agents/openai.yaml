@@ -1,0 +1,4 @@
+interface:
+  display_name: "Write Like Michael"
+  short_description: "Write in Michael’s voice or refine the guide from his work"
+  default_prompt: "Use $write-like-michael to turn these notes or this draft into copy for my site. Keep my point of view and flag anything that needs my input."
