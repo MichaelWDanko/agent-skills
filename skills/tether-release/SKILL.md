@@ -12,7 +12,15 @@ Use this skill only for the Tether app release workflow.
 The source of truth for the release process is:
 - `/Users/michaeldanko/Projects/Tether/scripts/testflight_release.sh`
 
-Prefer following and improving that script over inventing ad hoc release steps.
+Read the current script before selecting a command. Use its supported release flow. Make a bounded repair only when necessary within the authorized request; for inspection-only work, report the defect and proposed repair.
+
+## Select the requested operation
+
+- Inspection or shipped-version verification: inspect version, source, refs, and available release evidence read-only, then report. Do not run the release command.
+- Preparation: perform the requested local work using only script options whose effects fit existing authorization.
+- Publication: run the release flow only when its commit, ref-push, and upload effects are authorized.
+
+Reuse permission already granted. Inspect all script effects before invocation; `--skip-upload` does not establish that Git refs will remain local. If no supported mode fits the authorized scope, complete independent inspection and report the missing authority or script capability.
 
 ## Preconditions
 
@@ -23,11 +31,11 @@ Before cutting a release:
 - do not hide unrelated local changes behind a version bump commit
 - treat `Tether/Info.plist` version changes as release metadata that must be committed
 
-If the worktree is not clean, stop and resolve that first.
+If the tracked worktree is not clean, block the version bump and release mutation. Continue independent inspection and report the paths needing resolution without discarding unrelated work.
 
 ## Release conventions
 
-When a marketing version is provided:
+For an authorized versioned publication:
 - create branch `release/<version>`
 - create tag `v<version>`
 - ensure both refs are pushed to `origin`
@@ -49,7 +57,7 @@ Use exact values in the response.
 
 ### 2. Validate the release request
 
-Confirm these inputs:
+Resolve these inputs from the request, conversation, and current script. Ask only for an unresolved material choice:
 - marketing version, if changing
 - build number
 - whether upload should be skipped
@@ -58,7 +66,7 @@ If a version bump is requested, require a clean tracked worktree first.
 
 ### 3. Use the script, not a manual sequence
 
-Run the release through:
+For the selected authorized execution route, run the release through:
 - `/Users/michaeldanko/Projects/Tether/scripts/testflight_release.sh`
 
 Examples:
@@ -82,7 +90,7 @@ For a versioned release, the script should:
 7. push the release branch and tag to `origin`
 8. upload to App Store Connect unless `--skip-upload` is set
 
-If the script does not do this, fix the script before using manual workarounds.
+If the script does not meet this contract, apply the bounded repair rule in Overview. Do not publish through a known failing path.
 
 ## Guardrails
 

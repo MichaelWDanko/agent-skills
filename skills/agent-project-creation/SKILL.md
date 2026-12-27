@@ -93,7 +93,7 @@ Gather and colocate:
 - configuration examples without secrets
 - notes describing external dependencies and schedules
 
-Avoid scattering workflow assets across home-directory scratch paths.
+Avoid scattering workflow assets across home-directory scratch paths. When relocating an existing workflow, update its configured script, prompt, and state paths within the authorized scope. Verify that the trigger still resolves those paths; report live execution separately from configuration checks.
 
 ### 4. Write a useful README
 
@@ -156,9 +156,9 @@ Before finishing, review whether the automation introduces avoidable risk:
 - Is failure behavior documented?
 - Is there a straightforward way to inspect or reset state?
 
-### 8. Save reusable project-building knowledge as a skill
+### 8. Consider a separate reusable skill
 
-If the workflow produced a repeatable pattern, add or update a skill in:
+If the workflow produced a repeatable pattern, propose a separate skill only when useful. Create or update it only when that work is authorized, in:
 - `~/Projects/agent-skills/skills/`, or
 - `~/Projects/pp-agent-skills/skills/`
 
@@ -182,7 +182,7 @@ Before closing the task, verify:
 - `.gitignore` exists if runtime state or generated files exist
 - no secrets or sensitive data were committed
 - the repo would not obviously leak credentials or private data if pushed public
-- any reusable workflow knowledge was saved under `agent-skills/skills` or `pp-agent-skills/skills`
+- relocated trigger and dependency paths resolve correctly
 
 ## Templates
 

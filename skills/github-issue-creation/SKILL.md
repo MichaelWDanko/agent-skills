@@ -9,28 +9,37 @@ Use this skill when the user wants to create a GitHub issue, draft a GitHub issu
 
 Keep the workflow generic. Do not hardcode product names, repo families, labels, project boards, or routing rules in this skill. Put project-specific behavior in `github-issues.yml`.
 
+## Select the requested operation
+
+- Draft only: resolve available context and return the title and body. Do not create an issue or require write access.
+- Create: follow the core workflow using existing authorization.
+- Attach an existing issue: resolve its URL and target project, preflight project access, and attach that issue without creating another.
+- Configure defaults: follow Config authoring workflow without creating an issue.
+
+Ask only for unresolved information that materially affects the selected operation.
+
 ## Core workflow
 
-1. Resolve the issue context before creating anything.
-   - Run `scripts/resolve_issue_context.py --cwd "$PWD" --issue-text "<user request>"` when local context matters.
+1. Resolve the issue context before creating anything. Set `issue_skill_dir` to the resolved directory containing this skill's `SKILL.md`.
+   - Run `python3 "$issue_skill_dir/scripts/resolve_issue_context.py" --cwd "$PWD" --issue-text "<user request>"` when local context matters.
    - If the user names an explicit repo, pass it as `--explicit-repo owner/repo`.
 2. Draft a focused issue title and Markdown body from the user's request.
    - Use config defaults for labels, assignees, milestone, project, and body guidance.
    - If required fields are ambiguous, ask before creating an externally visible issue.
 3. If project attachment is configured, preflight GitHub CLI auth before issue creation.
-   - Run `gh auth status`.
-   - If auth fails or project access is missing, stop before creating the issue and tell the user to run `gh auth refresh -s project`.
+   - Run `gh auth status` and verify read access to the resolved project.
+   - If required project access is unavailable, finish the draft and report the specific access blocker before creating the issue. Suggest `gh auth refresh -s project` only when the missing CLI scope is the cause.
 4. Create the issue.
    - Prefer the GitHub connector `_create_issue` when available.
    - Use `repository_full_name`, `title`, `body`, `labels`, `assignees`, and `milestone` from the resolved context.
-   - If the connector is unavailable, fall back to `gh issue create --repo OWNER/REPO --title TITLE --body BODY` plus labels, assignees, and milestone as needed.
+   - If the connector is unavailable, fall back to `gh issue create --repo OWNER/REPO --title TITLE --body-file BODY_FILE` plus labels, assignees, and milestone as needed.
 5. If project attachment is configured, attach the created issue URL directly:
 
 ```sh
 gh project item-add <project_number> --owner <project_owner> --url <issue_url>
 ```
 
-Report the issue URL, repository, project attachment result, and any skipped optional defaults. Never imply the issue is on a project board unless the attachment command succeeded or the user explicitly chose an auto-add-only workflow.
+Report the issue URL, repository, project attachment result, and any skipped optional defaults. An auto-add configuration is not proof of attachment; label it unverified until observed. If creation succeeds but attachment fails, retain the issue URL and retry only attachment. After an uncertain creation result, reconcile against GitHub before retrying creation.
 
 ## Repository resolution
 
@@ -108,12 +117,14 @@ Use this skill when the user asks to create, update, or get guidance for `github
 
 `scripts/resolve_issue_context.py` provides deterministic context resolution and config suggestions.
 
+Set `issue_skill_dir` to the resolved directory containing this skill's `SKILL.md`. Keep `--cwd` pointed at the user's project, not the skill directory. Resolve templates relative to the skill directory too. Pass user text through structured arguments or properly shell-quoted values. Write the exact multiline body to a temporary file for `--body-file`.
+
 Examples:
 
 ```sh
-python3 scripts/resolve_issue_context.py --cwd "$PWD" --issue-text "Add API pagination"
-python3 scripts/resolve_issue_context.py --cwd "$PWD" --explicit-repo owner/repo
-python3 scripts/resolve_issue_context.py --cwd "$PWD" --suggest-config
+python3 "$issue_skill_dir/scripts/resolve_issue_context.py" --cwd "$PWD" --issue-text "Add API pagination"
+python3 "$issue_skill_dir/scripts/resolve_issue_context.py" --cwd "$PWD" --explicit-repo owner/repo
+python3 "$issue_skill_dir/scripts/resolve_issue_context.py" --cwd "$PWD" --suggest-config
 ```
 
 The script does not create issues or write files. It only prints JSON or a suggested YAML config.

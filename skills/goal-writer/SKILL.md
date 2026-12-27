@@ -1,6 +1,6 @@
 ---
 name: goal-writer
-description: "Turn weak, vague, or sprawling asks into one strong, portable, auditable goal prompt for AI agents. Use when the user wants help writing a goal, objective, completion condition, prompt, task brief, success criteria, or implementation review contract for Claude, Codex, or another agent conversation."
+description: "Turn weak, vague, or sprawling asks into one strong, portable, auditable goal prompt for AI agents. Use when the user wants to define or rewrite a goal, objective, task brief, success criteria, or review contract. Preparing a development plan and launch prompt for autonomous execution belongs to end-to-end-delivery."
 ---
 
 # Goal Writer
@@ -10,12 +10,26 @@ Create a goal prompt that another AI agent can execute and audit. Treat a good g
 ## Workflow
 
 1. Identify the user's rough intent, target agent or platform, available context, and desired output.
-2. Ask up to three clarifying questions only when missing details would materially change the goal. If the user likely wants speed, state reasonable assumptions and continue.
+2. Resolve routine details from available context. Use the Clarifying Questions decision rule below for unresolved details. State harmless assumptions; do not infer permission for external actions or settle material product decisions by assumption.
 3. Convert the ask into a concrete end state with visible evidence an agent can surface in the conversation.
 4. Add constraints, boundaries, and non-goals so the agent has freedom to choose tactics without drifting.
-5. Define how the agent should handle blockers, partial success, and uncertainty.
-6. Before emitting the answer, budget the entire response to stay under 4,000 characters total, including the prompt, labels, notes, and any usage guidance.
+5. Define how the agent should handle blockers, partial success, and uncertainty. For execution assignments, include the continuation rule from Goal Anatomy in the generated prompt.
+6. Stop refining when the outcome, evidence, constraints, and decision boundaries are clear. Apply the response limit in Output Requirements before emitting the answer.
 7. Output one ready-to-use goal prompt plus only the brief notes needed to explain material tradeoffs. Fold platform needs into the goal instead of making the user choose Claude, Codex, or review variants.
+
+## Role and Handoff
+
+This skill defines the assignment. It does not start the work described in its generated prompt.
+
+For development goals, make these distinctions explicit when relevant:
+
+- The desired outcome and evidence are separate from the implementation sequence. Let the implementing agent choose tactics within the agreed constraints.
+- Preserve acceptance criteria, benchmark workloads, and required checks. Identify conflicting requirements or propose a change for the user to decide; do not quietly make the goal easier. Specify validation appropriate to the outcome. After required checks pass, expand verification only when new changes, failures, or unresolved concerns justify it.
+- Use permissions already granted in the conversation. Preparing a prompt does not authorize live-data changes, publication, commits, merges, or pushes.
+- Distinguish routine decisions from product decisions and actions outside authorization. Avoid both blanket permission and approval gates after every step.
+- Report evidence proportionately. Prefer concise results and links over exhaustive logs; checks are evidence of the outcome, not the outcome itself.
+
+If the user asks to prepare or reconcile a development plan for autonomous execution, that is the role of `end-to-end-delivery` when available. Hand off the agreed goal, evidence, boundaries, and unresolved decisions. Do not require a second skill for ordinary goal writing, duplicate an existing plan, or add a planning cycle when the assignment is ready.
 
 ## Goal Anatomy
 
@@ -33,23 +47,24 @@ Success criteria:
 - <Observable criterion 2.>
 - <Observable criterion 3.>
 
-Evidence to provide:
-- <Commands run, tests passed, files changed, artifacts produced, research sources checked, or other proof the agent should report.>
-
-Review standard:
-- <How the agent should inspect the actual implementation, artifact, evidence, or source material before claiming completion.>
+Evidence and review requirements:
+- <Proof to report and underlying implementation, artifacts, or sources to inspect before claiming completion.>
 
 Constraints:
 - <Things that must remain true, must not change, or must be handled carefully.>
 
-Blocked or incomplete handling:
-- <What to do if success is not currently reachable.>
+Completion and blocked handling:
+- <When success is established, what work can continue if a step is blocked, and what missing decision, permission, or resource to report.>
 
 Budget or stopping rule:
 - <Optional turn, time, token, cost, or effort boundary.>
 ```
 
-Omit sections that add no value. Keep the final goal short enough to paste into another conversation, but specific enough that a separate evaluator or user can tell whether it is done.
+Context and budget are optional; omit other sections that add no value. Keep the final goal short enough to paste into another conversation, but specific enough that a separate evaluator or user can tell whether it is done.
+
+For execution assignments, include this continuation rule, adapted to the authorized scope:
+
+> Continue through the authorized scope without seeking approval at each checkpoint. Resolve routine choices from context. If one step is blocked, continue independent authorized work and report the specific decision, permission, or resource needed.
 
 ## Quality Bar
 
@@ -61,11 +76,13 @@ A strong goal usually has:
 - A bounded scope that gives the agent room to discover the path.
 - A clear rule for blockers and partial completion.
 
+Preserve user-supplied thresholds, budgets, and authorization. Do not invent numeric targets to make a goal measurable. Label proposed targets as proposals, not agreed acceptance criteria.
+
 Avoid goals that merely say "improve," "clean up," "research," "make better," or "finish this" without saying what finished means.
 
 ## Clarifying Questions
 
-Ask questions when the weak input lacks one of these:
+Use these categories to check completeness. Ask up to three questions only when an unresolved detail materially changes the outcome, scope, acceptance criteria, or authorization and cannot be resolved from context. Otherwise, draft the goal using reasonable assumptions:
 
 - Output: What artifact, decision, code change, report, plan, or answer should exist at the end?
 - Evidence: How should the agent prove it is done?
@@ -84,29 +101,7 @@ Make the goal work well in both transcript-evaluated and implementation-reviewed
 - Include transcript-verifiable proof: require the working agent to surface commands run, outputs observed, files changed, artifacts produced, sources checked, or blocker details in the conversation.
 - Include implementation-review proof: require the agent to inspect the actual files, diffs, tests, logs, generated artifacts, or source evidence before declaring completion.
 - Include a completion rule: the goal is not done until the evidence satisfies the success criteria and unresolved gaps are reported honestly.
-- Include a stopping rule when the work could expand: time, turn, token, scope, or "stop and report blockers" boundaries.
-
-Use this single-output shape:
-
-```text
-Goal:
-<Outcome to achieve.>
-
-Success criteria:
-- <Observable criterion.>
-- <Observable criterion.>
-
-Evidence and review requirements:
-- Surface the proof needed for a transcript evaluator to judge progress.
-- Inspect the underlying implementation, artifact, files, tests, logs, or sources before claiming completion.
-- Report changed paths, commands, outputs, sources, artifacts, and remaining gaps.
-
-Constraints:
-- <Important boundaries and non-goals.>
-
-Blocked or incomplete handling:
-- <What to report if the goal cannot be fully achieved.>
-```
+- Include a stopping rule when the work could expand: use the user's time, token, cost, or scope limits. Distinguish a blocker to one step from a blocker to the whole goal; continue independent authorized work where possible. Do not invent a budget.
 
 If the user explicitly asks for platform syntax, provide it only as a short usage note after the single goal, such as "For Claude, paste this after `/goal`." Do not rewrite the goal into a second version unless asked.
 
@@ -118,7 +113,7 @@ Weak:
 Improve performance.
 ```
 
-Strong:
+Strong, assuming the user supplied the 120 ms target and correctness-suite requirement:
 
 ```text
 Goal:
@@ -139,33 +134,6 @@ Constraints:
 
 Blocked or incomplete handling:
 - If the benchmark cannot run, report the blocker, the attempted command, and the next concrete unblock step.
-```
-
-Weak:
-
-```text
-Write docs for this feature.
-```
-
-Strong:
-
-```text
-Goal:
-Produce a user-facing docs page for the feature that explains its purpose, setup, usage, and two realistic examples.
-
-Success criteria:
-- The docs page exists in the project's documentation location.
-- The local docs build passes.
-- All commands and examples match current behavior.
-
-Evidence and review requirements:
-- File path created or edited.
-- Docs build command and result.
-- Any source files or commands checked for accuracy.
-
-Constraints:
-- Do not invent unsupported behavior.
-- Mark any missing product decisions as open questions instead of guessing.
 ```
 
 Weak:
@@ -204,6 +172,6 @@ When using this skill:
 - Produce one primary goal prompt by default.
 - Do not ask the user to choose Claude, Codex, or review output types.
 - Include platform-specific syntax or separate variants only when the user explicitly requests them.
-- Keep the complete response under 4,000 characters total. If the draft would exceed the cap, shorten the goal prompt first, omit optional sections, and drop explanatory notes before removing necessary success criteria or evidence requirements.
+- Keep the goal-writer response under 4,000 characters total, including the prompt, labels, notes, and usage guidance. This limit does not apply to the executing agent's eventual deliverable. Trim repetition, optional sections, and explanatory notes while preserving necessary success criteria, evidence requirements, and authorization boundaries. Honor an explicit user override of the response limit.
 - Keep explanatory notes brief and separate from the prompt.
 - Preserve the user's actual intent; strengthen weak input without silently changing the job.

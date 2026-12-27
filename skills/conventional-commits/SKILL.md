@@ -11,7 +11,7 @@ Ground the message in the actual changes. Inspect the diff or staged changes bef
 
 ## Workflow
 
-1. Review the modified or staged files before drafting the message.
+1. Review the supplied diff or selected changes before drafting. For a commit request, inspect the exact staged snapshot before committing. A message-only request does not authorize changing the index or creating a commit.
 2. Identify the primary purpose of the change.
 3. Choose the narrowest useful scope.
 4. Write a short imperative summary.
@@ -103,7 +103,7 @@ Do not mark a commit as breaking for internal cleanup that does not change an ex
 
 ## Multi-part changes
 
-When one commit mixes unrelated changes, prefer splitting the work into separate commits before naming them.
+When the selected changes mix unrelated work, recommend separate commits when useful. Do not change staging merely to draft a message. Honor an explicit request to keep reviewed changes in one commit.
 
 If the work must stay together, choose the type that best reflects the main effect and mention the secondary detail only if it fits cleanly in the summary.
 
@@ -114,4 +114,4 @@ When using this skill:
 - provide one best commit message first
 - include one or two alternates only when there is real ambiguity
 - call out any assumption briefly if the diff was incomplete or unclear
-- if asked to commit, use the chosen message exactly unless the user requests a change
+- if asked to commit, preserve unrelated staged work and follow the repository signing requirements; use the chosen message exactly unless the user requests a change

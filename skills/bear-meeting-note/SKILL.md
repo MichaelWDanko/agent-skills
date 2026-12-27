@@ -16,7 +16,9 @@ Use this when the user wants a meeting note created in Bear with a consistent fo
 ## When to use
 - The user asks to create a meeting note in Bear
 - The note should follow the user's standard meeting-note structure
-- Bear MCP tools are available
+- If Bear tools are unavailable, prepare the complete Markdown draft and report that it has not been created in Bear
+
+This is the standalone note format. The meeting-sync workflow may define a separate format; do not combine their heading, tag, or task-key rules. When invoked by another workflow, use its explicit output contract.
 
 ## Required defaults
 - Always tag meeting notes with `work/+areas/meetings`
@@ -40,13 +42,13 @@ Use this when the user wants a meeting note created in Bear with a consistent fo
 ## Attendees rules
 - If attendees are provided, list them in the attendees line
 - If attendees are unknown, default to:
-  `**Attendees:** Michael Danko`
+  `**Attendees:** Michael Danko (assumed; attendees not provided)`
 
 ## Next Step Rules
 - If it's clear who is responsible for a next-step item, list their first name before displaying the item.
   - For example, `- Michael: Will follow up with City of Charlotte on what they need from us`
 - If it's unclear who should be responsible for next steps, list `TBD: ` before displaying the item.
-  - For example, `-TBD: Send client an email`
+  - For example, `- TBD: Send client an email`
 
 
 ## Preferred note template
@@ -97,7 +99,7 @@ When creating the note:
 2. Build the markdown body using the preferred template and rules above
 3. Apply tags including `work/+areas/meetings`
 4. Add `work/+areas/granola` only when explicitly indicated or when the notes are from Granola
-5. Use the Bear MCP create-note tool
+5. For a creation request, use the available Bear create-note tool. For a draft-only request or unavailable integration, return the draft without creating a note.
 
 ## Output expectation
 After creating the note, confirm:

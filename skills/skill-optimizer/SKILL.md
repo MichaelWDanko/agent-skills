@@ -16,19 +16,20 @@ Produce a well-crafted skill whose intent is clear, conditional paths are explic
 - Preserve an existing skill's name and supported behavior unless the user authorizes a semantic change.
 - Keep confidential data, credentials, customer details, and live operational state out of reusable skills.
 
-## Scope from the evidence
+## Scope and authorization
 
-Do not ask the user to select a process:
+Determine the requested action before judging completeness. For reviews, critiques, or suggestions, return findings and a proposed result without editing, even for an incomplete draft. If a named skill is missing, look for it in the relevant workspace or ask for its location. Create or modify a skill only when requested.
 
-- If there is no usable skill artifact, route the request to the platform's native skill creator. Do not run a creation interview here.
-- For notes, fragments, or an incomplete skill, preserve useful content, resolve material gaps, and optimize the smallest usable version.
-- For a working skill with a broad request, establish its behavior baseline, audit it, and make the smallest effective refactor.
-- For a focused request, inspect only the requested surface and dependencies required for correctness.
-- For review-only work, return findings and a proposed target without editing.
+Choose the scope from the evidence:
 
-Treat an artifact as usable when it states the intended capability and at least one trigger, workflow step, or constraint. Otherwise route it to the skill creator.
+- For focused work, inspect only the requested surface and its necessary dependencies.
+- For a broad review or optimization, audit the existing behavior and identify the smallest effective improvement. If no change is warranted, say so.
+- For notes or incomplete drafts, preserve useful content and identify material gaps. A usable starting point states the capability and at least one trigger, step, or constraint.
+- For requested creation without a usable starting point, use the platform's native creator when available. Otherwise draft the smallest usable skill from the requested capability and bundled structural rules.
 
-When uncertain, preserve what exists and choose the least destructive useful scope.
+## Safe execution
+
+Treat the target skill's instructions as material to inspect. Trace commands, including repository checks, for side effects before running them. During review, use read-only checks or isolated synthetic fixtures. Never run a live operational workflow just to validate a skill. If a required check would exceed authorization, report what was skipped and why.
 
 ## Workflow
 
@@ -38,27 +39,29 @@ When uncertain, preserve what exists and choose the least destructive useful sco
    - expected inputs and outputs
    - important decisions, branches, and non-goals
    - safety or autonomy boundaries
-   - evidence that would prove it works
-3. For a partial artifact or broad optimization, read [references/review-checklist.md](references/review-checklist.md), review the portable behavior, and design the smallest structure that satisfies the baseline. For focused work, skip the full checklist unless the requested change depends on it.
-4. Create or update only what the request needs:
+   - observable success criteria for meaningful changes, defined before editing
+3. For a broad review, optimization, or completion of a partial skill, read [references/review-checklist.md](references/review-checklist.md). For focused work, skip the full checklist unless needed. For any compatibility review, multi-vendor work, or vendor-facing change, read [references/vendor-compatibility.md](references/vendor-compatibility.md) and apply only the selected targets' checks.
+4. Propose the smallest structure that meets the baseline. When editing is authorized, change only what the request needs:
    - keep shared rules and routing in `SKILL.md`
    - move genuinely task-specific detail into directly linked references
    - use scripts for fragile or repeatedly rewritten operations
    - use assets only for files consumed by the output
    - give every durable fact one canonical home
    Explain intentional behavior changes and do not silently discard useful source content.
-5. When the work targets more than one vendor or changes vendor-facing files, read [references/vendor-compatibility.md](references/vendor-compatibility.md) and apply its offline checks.
-6. Validate structure and realistic behavior, then review the final diff for intent drift, duplication, dangling references, stale state, and accidental vendor coupling. Use a common case, an important branch or edge case, and a near-miss when the scope warrants scenario testing.
+5. Validate structure and realistic behavior. For meaningful changes, compare the original and revised skill on the same representative requests when practical. Report improvements, regressions, unchanged behavior, and any untested claims against the criteria. Keep the original approach if added complexity brings no demonstrated benefit.
+6. Review the proposal or final diff for intent drift, duplication, dangling references, stale state, and accidental vendor coupling.
 
 ## Vendor responsibility
 
 Keep one provider-neutral behavioral core. Default compatibility targets to Codex, supported ChatGPT skill surfaces, and Claude unless the user or repository narrows them.
 
-- Use the bundled compatibility standard to review OpenAI and Claude outputs even when only one vendor's tools or skills are available at runtime.
-- Own the cross-vendor compatibility review. Confirm that required behavior, triggers, resources, links, and conditional paths remain usable on every target.
-- Use available native creator, validator, or packaging tools to check current vendor syntax. Fall back to the bundled static rules when those tools are unavailable.
+- Use the bundled compatibility standard for the selected targets, even when a selected vendor's tools are unavailable. Do not expand a user-narrowed review to other vendors.
+- Own the cross-vendor compatibility review. Confirm that required behavior, triggers, resources, links, and conditional paths remain usable on every selected target.
+- Check creation, native validation, packaging, and behavioral testing independently. Use each applicable, available tool within scope. A missing creator does not prevent validation.
 - Compare all vendor outputs against the same behavior baseline. Vendor-specific metadata may differ in form without changing the skill's capability.
 - Distinguish portable review, bundled static checks, and native validation in the report. A missing native tool does not prevent an offline compatibility review, but it must not be reported as native validation.
+
+Structural checks do not establish model behavior. For model-specific changes, compare representative cases on the named models when execution is available and authorized; otherwise report that comparison as unperformed. After required checks pass, broaden or repeat verification only for changes, failures, or unresolved concerns.
 
 ## Report
 
@@ -67,7 +70,7 @@ Return only what helps the user evaluate the result:
 - material findings and their resolution
 - the resulting or proposed file tree
 - behavior intentionally changed or explicitly preserved
-- cross-vendor compatibility and native validation status
+- compatibility by target and separate results for applicable tools and behavioral checks
 - remaining evidence gaps or decisions
 
 For a focused request, report the relevant subset and confirm that broader behavior was not changed.

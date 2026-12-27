@@ -29,15 +29,15 @@ Use this skill when you are managing a portable `~/Models` repository that store
 - Keep model weights, caches, logs, pid files, and generated metadata out of git.
 - Use a top-level status script to check all known models.
 - Use a top-level stop-all script to stop all known models by calling the existing per-model stop scripts.
-- Keep README and `agents.md` updated whenever the layout changes.
-- Use conventional commits for all repo changes: `type(scope): short summary`.
+- Keep README and `AGENTS.md` updated whenever the layout changes.
+- When a commit is authorized, use conventional commits: `type(scope): short summary`.
 
 ## Suggested layout
 
 ```text
 ~/Models/
 ├── README.md
-├── agents.md
+├── AGENTS.md
 ├── status_check_all_models.sh
 ├── stop_all_models.sh
 ├── .gitignore
@@ -64,7 +64,7 @@ Use this skill when you are managing a portable `~/Models` repository that store
 4. Update `status_check_all_models.sh`.
 5. Update `stop_all_models.sh` if you want the new model included in bulk shutdown.
 6. Update `README.md` and `AGENTS.md`.
-7. Commit with a conventional commit message.
+7. Commit with a conventional commit message only when authorized. Otherwise leave the changes uncommitted.
 
 ## Status and shutdown scripts
 
@@ -72,31 +72,11 @@ Use this skill when you are managing a portable `~/Models` repository that store
 - `stop_all_models.sh` should stay simple and call the existing per-model stop scripts.
 - Avoid duplicating shutdown logic in multiple places if a model folder already has a stop script.
 
-## Performance tuning passes
-
-When the user wants to optimize a `llama-server` launch for a specific model:
-
-1. Read the repo's optimization note first if it exists.
-2. Inspect the model's `start.sh` and keep changes localized to that model folder.
-3. Prefer explicit `llama-server` flags over hidden defaults so tuning stays easy to inspect.
-4. Make flags overrideable with environment variables when practical.
-5. Good first-pass knobs to test on Apple Silicon are:
-   - `--parallel 1` to reduce per-slot cache footprint
-   - an explicit `--ctx-size`
-   - smaller `--batch-size` and `--ubatch-size` values
-   - explicit `--gpu-layers` / Metal offload behavior
-   - `--flash-attn auto` unless the hardware or logs suggest otherwise
-6. Verify with `bash -n` and compare status before and after the change.
-
-## External references
-
-If a linked post or document is not directly readable in the browser, use a fallback search to recover the main hint rather than blocking the optimization pass. Keep the extracted guidance conservative and measurable.
-
 ## Iterative llama-server optimization
 
 Use this when the user wants to tune a specific `llama-server` model for lower first-token latency or cleaner interactive behavior.
 
-1. Keep changes localized to the target model folder.
+1. Read existing optimization notes and inspect the target start script. Keep changes localized to that model folder. Verify candidate flags against the installed server's help before using them.
 2. Start with conservative, explicit flags rather than changing many things at once.
 3. Benchmark with a short fixed prompt so results are comparable.
    - Prefer a tiny prompt like `Reply with exactly one word: banana`.
@@ -110,7 +90,10 @@ Use this when the user wants to tune a specific `llama-server` model for lower f
 6. Prefer the simplest config that produces the best measured result.
    - On Apple Silicon, full GPU offload plus a smaller context and `--parallel 1` can be a strong baseline.
    - Do not assume a flag helps just because it sounds faster; verify it.
-7. Record the benchmark outcome in the optimization plan or model notes so future adjustments have a baseline.
+7. Run `bash -n` and compare server status for script correctness. These checks do not prove improved latency. Record baseline and candidate timings, output correctness, and relevant settings in the model notes.
+8. Preserve required workloads, quality, context, and concurrency constraints. Use the tiny prompt as a smoke benchmark; use a representative workload before claiming broader improvement. Stop once the requested outcome is supported or the bounded candidates have been assessed. Expand checks only for failures or unresolved concerns.
+
+If a referenced source is unavailable, use an accessible authoritative source or installed help, label the evidence gap, and test the hypothesis rather than treating an unread source as support.
 
 ## Conventional commits
 
@@ -131,7 +114,7 @@ Examples:
 Before committing, verify that only safe files are tracked:
 
 - `README.md`
-- `agents.md`
+- `AGENTS.md`
 - scripts
 - other small documentation files
 

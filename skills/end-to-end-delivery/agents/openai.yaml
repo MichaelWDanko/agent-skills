@@ -1,0 +1,4 @@
+interface:
+  display_name: "End-to-End Delivery"
+  short_description: "Prepare an autonomous development plan and prompt"
+  default_prompt: "Use $end-to-end-delivery to prepare this objective or plan for autonomous development, with clear completion evidence, decision authority, and one concise launch prompt."

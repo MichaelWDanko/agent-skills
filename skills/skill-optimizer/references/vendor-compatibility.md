@@ -1,20 +1,23 @@
 # OpenAI and Claude Compatibility
 
-Load this reference when optimizing a multi-vendor skill, changing vendor-facing files, or reviewing one vendor from a runtime that lacks the other vendor's tools.
+Apply the shared checks and only the selected target sections, including for a read-only review of a single vendor.
 
 This is the bundled minimum standard. Apply newer repository or native vendor requirements when available, but do not make cross-vendor review depend on them.
 
-## Assurance levels
+## Evidence by target
 
-Report each target separately:
+Report applicable results independently for each target. Distinguish unavailable tools from checks that failed or were not run.
 
-| Level | Evidence |
+| Check | Evidence |
 |---|---|
 | Portable review | Shared behavior, resources, links, and fallbacks were reviewed for provider neutrality. |
 | Static target check | The target's files satisfy the bundled rules below. |
-| Native validation | The target vendor's creator, validator, or packager passed. |
+| Creation | Identify how a new skill was drafted, manually or with a native creator. |
+| Native validation | Name the native check, what it validated, and its result. |
+| Packaging | Identify the artifact built and whether the expected files were verified. |
+| Behavioral testing | Identify the runtime, representative requests, and observed results. |
 
-Do not label a static check as native validation.
+Credit a creator or packager with native validation only if it actually ran a native check. Static checks and successful builds alone establish no runtime behavior.
 
 ## Shared portable core
 
@@ -61,7 +64,7 @@ If optional Claude frontmatter conflicts with another target's source rules, inj
    - required resources and links
    - safety and approval boundaries
    - capability fallbacks
-4. Use native creators, validators, or packaging tools when available to catch current schema or distribution requirements.
-5. Report each target's assurance level and any semantic or capability difference.
+4. Run applicable native checks when available and authorized. Use the bundled rules for any gaps.
+5. Report the evidence by target and any semantic or capability difference.
 
 Compatibility means the intended behavior remains available, not that vendor metadata looks identical.
