@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI Component Review"
+  short_description: "Assess component reuse and interaction behavior"
+  default_prompt: "Use $ui-component-review to compare this control with existing components and check interaction and accessibility."

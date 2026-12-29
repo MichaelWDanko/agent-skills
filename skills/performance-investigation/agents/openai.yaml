@@ -1,0 +1,4 @@
+interface:
+  display_name: "Performance Investigation"
+  short_description: "Reproduce and profile a slow workflow"
+  default_prompt: "Use $performance-investigation to establish a baseline and isolate the cause of the reported slowdown."

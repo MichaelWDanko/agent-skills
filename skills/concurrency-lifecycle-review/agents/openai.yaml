@@ -1,0 +1,4 @@
+interface:
+  display_name: "Concurrency and Lifecycle Review"
+  short_description: "Check cancellation, ordering and task ownership"
+  default_prompt: "Use $concurrency-lifecycle-review to trace the lifetime of this operation and propose controlled ordering tests."

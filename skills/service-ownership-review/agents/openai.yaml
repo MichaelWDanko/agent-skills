@@ -1,0 +1,4 @@
+interface:
+  display_name: "Service Ownership Review"
+  short_description: "Trace workflows and compare service boundaries"
+  default_prompt: "Use $service-ownership-review to trace this workflow and recommend where its responsibilities should live."

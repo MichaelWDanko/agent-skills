@@ -1,0 +1,4 @@
+interface:
+  display_name: "Security and Privacy Review"
+  short_description: "Trace permissions and sensitive data flows"
+  default_prompt: "Use $security-privacy-review to trace this data flow and check allowed and denied behavior with synthetic values."

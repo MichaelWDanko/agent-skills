@@ -1,0 +1,4 @@
+interface:
+  display_name: "Feature Refactor"
+  short_description: "Plan a scoped, behavior-preserving refactor"
+  default_prompt: "Use $feature-refactor to identify the current owner, affected callers, behavior to preserve and safe retirement steps."

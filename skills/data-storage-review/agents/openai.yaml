@@ -1,0 +1,4 @@
+interface:
+  display_name: "Data Storage Review"
+  short_description: "Review queries, migrations and recovery"
+  default_prompt: "Use $data-storage-review to trace the changed storage operation and identify evidence for upgrade safety and query cost."

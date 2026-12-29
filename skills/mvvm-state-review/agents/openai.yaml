@@ -1,0 +1,4 @@
+interface:
+  display_name: "MVVM State Review"
+  short_description: "Review MVVM and SwiftUI state ownership"
+  default_prompt: "Use $mvvm-state-review to check ViewModel responsibilities, bindings, observation and task lifetime in this screen."

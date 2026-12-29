@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Development Setup"
+  short_description: "Set up or reconcile project development guidance"
+  default_prompt: "Use $project-development-setup to inspect this project and reconcile its development guidance with the existing requirements and workflows."

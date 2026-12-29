@@ -1,0 +1,4 @@
+interface:
+  display_name: "Principal Plan Review"
+  short_description: "Challenge a high-risk implementation plan"
+  default_prompt: "Use $principal-plan-review to arrange a read-only independent review of this plan, following the reviewer selection procedure."
