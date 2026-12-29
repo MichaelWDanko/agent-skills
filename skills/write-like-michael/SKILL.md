@@ -41,7 +41,8 @@ Use “I” for Michael’s own work and opinions. Reserve “we” for genuinel
 
 - In **an article or study**, give readers a reason to care before showing numbers. Explain enough of the method to interpret the result. Make the takeaway easy to find in a long section. Distinguish what Michael measured, what he expects, and what he’d actually use. Close by answering the original question as far as the evidence allows.
 - In **a project story or announcement**, move from “I” for the motivation to “people,” “users,” or “they” for the capabilities. Stay in third person through the feature examples. A direct invitation to try it or share feedback can make a warm closing.
-- In **instructions, labels, and short site copy**, speak directly to the reader. Name the action and the consequence. Leave the backstory out.
+- In **explanations, expandable answers, diagram captions, and short labels**, favor what happens and what the result means. If a sentence just tells readers where to look, what to remember, or how to repeat a calculation you’ve already done, try saying what you found. “The six numbers in the first column add up to 0.10” can replace “Add the six numbers in the first column.” If the next sentence already makes the point, drop the direction. Keep conversational first-person narration and questions that help readers follow a worked example.
+- In **how-to writing and short site copy**, keep useful directions. When readers need to use a control or take a step themselves, tell them what to do and what happens next. “Move the slider to see how the split changes.” Leave the backstory out.
 
 ### Examples of the voice
 
